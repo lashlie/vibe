@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# SQLite
+*.db
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/
+
+# Pylint
+.pylint.d/
+
+# SonarQube
+.scannerwork/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
