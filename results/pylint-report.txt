@@ -1,0 +1,174 @@
+************* Module app.crud
+app\crud.py:79:0: C0304: Final newline missing (missing-final-newline)
+app\crud.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\crud.py:7:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:17:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:25:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:29:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:48:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:60:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:71:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module app.database
+app\database.py:18:0: C0304: Final newline missing (missing-final-newline)
+app\database.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\database.py:12:0: C0103: Constant name "SessionLocal" doesn't conform to UPPER_CASE naming style (invalid-name)
+************* Module app.dependencies
+app\dependencies.py:13:0: C0304: Final newline missing (missing-final-newline)
+app\dependencies.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\dependencies.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module app.models
+app\models.py:15:0: C0304: Final newline missing (missing-final-newline)
+app\models.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\models.py:8:0: C0115: Missing class docstring (missing-class-docstring)
+app\models.py:8:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+************* Module app.schemas
+app\schemas.py:36:0: C0304: Final newline missing (missing-final-newline)
+app\schemas.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\schemas.py:11:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:25:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:29:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:33:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module app.routers.books
+app\routers\books.py:103:0: C0304: Final newline missing (missing-final-newline)
+app\routers\books.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\routers\books.py:17:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:25:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:32:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:43:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:54:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:70:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:91:0: C0116: Missing function or method docstring (missing-function-docstring)
+
+
+Report
+======
+107 statements analysed.
+
+Statistics by type
+------------------
+
++---------+-------+-----------+-----------+------------+---------+
+|type     |number |old number |difference |%documented |%badname |
++=========+=======+===========+===========+============+=========+
+|module   |8      |8          |=          |25.00       |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|class    |5      |5          |=          |0.00        |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|method   |0      |NC         |NC         |0           |0        |
++---------+-------+-----------+-----------+------------+---------+
+|function |15     |15         |=          |0.00        |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+
+
+
+External dependencies
+---------------------
+::
+
+    app 
+      \-crud (app.routers.books)
+      \-dependencies (app.routers.books)
+      \-schemas (app.routers.books)
+    fastapi (app.routers.books)
+    pydantic (app.schemas)
+    sqlalchemy (app.database,app.models)
+      \-orm (app.database)
+        \-Session (app.crud,app.dependencies,app.routers.books)
+
+
+
+280 lines have been analyzed
+
+Raw metrics
+-----------
+
++----------+-------+------+---------+-----------+
+|type      |number |%     |previous |difference |
++==========+=======+======+=========+===========+
+|code      |207    |73.93 |207      |=          |
++----------+-------+------+---------+-----------+
+|docstring |0      |0.00  |NC       |NC         |
++----------+-------+------+---------+-----------+
+|comment   |0      |0.00  |NC       |NC         |
++----------+-------+------+---------+-----------+
+|empty     |73     |26.07 |73       |=          |
++----------+-------+------+---------+-----------+
+
+
+
+Duplication
+-----------
+
++-------------------------+------+---------+-----------+
+|                         |now   |previous |difference |
++=========================+======+=========+===========+
+|nb duplicated lines      |0     |0        |0          |
++-------------------------+------+---------+-----------+
+|percent duplicated lines |0.000 |0.000    |=          |
++-------------------------+------+---------+-----------+
+
+
+
+Messages by category
+--------------------
+
++-----------+-------+---------+-----------+
+|type       |number |previous |difference |
++===========+=======+=========+===========+
+|convention |33     |33       |33         |
++-----------+-------+---------+-----------+
+|refactor   |1      |1        |1          |
++-----------+-------+---------+-----------+
+|warning    |0      |0        |0          |
++-----------+-------+---------+-----------+
+|error      |0      |0        |0          |
++-----------+-------+---------+-----------+
+
+
+
+% errors / warnings by module
+-----------------------------
+
++------------------+------+--------+---------+-----------+
+|module            |error |warning |refactor |convention |
++==================+======+========+=========+===========+
+|app.models        |0.00  |0.00    |100.00   |9.09       |
++------------------+------+--------+---------+-----------+
+|app.routers.books |0.00  |0.00    |0.00     |27.27      |
++------------------+------+--------+---------+-----------+
+|app.crud          |0.00  |0.00    |0.00     |27.27      |
++------------------+------+--------+---------+-----------+
+|app.schemas       |0.00  |0.00    |0.00     |18.18      |
++------------------+------+--------+---------+-----------+
+|app.dependencies  |0.00  |0.00    |0.00     |9.09       |
++------------------+------+--------+---------+-----------+
+|app.database      |0.00  |0.00    |0.00     |9.09       |
++------------------+------+--------+---------+-----------+
+
+
+
+Messages
+--------
+
++---------------------------+------------+
+|message id                 |occurrences |
++===========================+============+
+|missing-function-docstring |15          |
++---------------------------+------------+
+|missing-module-docstring   |6           |
++---------------------------+------------+
+|missing-final-newline      |6           |
++---------------------------+------------+
+|missing-class-docstring    |5           |
++---------------------------+------------+
+|too-few-public-methods     |1           |
++---------------------------+------------+
+|invalid-name               |1           |
++---------------------------+------------+
+
+
+
+
+------------------------------------------------------------------
+Your code has been rated at 6.82/10 (previous run: 6.82/10, +0.00)
+
