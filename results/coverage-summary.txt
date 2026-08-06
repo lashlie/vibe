@@ -2,9 +2,11 @@
 platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
 rootdir: C:\Users\laucorlo\Documents\TFM\vibe
 plugins: anyio-4.14.2, cov-7.1.0
-collected 8 items
+collected 17 items
 
-tests\test_books.py ........                                             [100%]
+tests\test_books.py ........                                             [ 47%]
+tests\test_loans.py .......                                              [ 88%]
+tests\test_users.py ..                                                   [100%]
 
 =============================== tests coverage ================================
 ______________ coverage: platform win32, python 3.12.10-final-0 _______________
@@ -12,14 +14,16 @@ ______________ coverage: platform win32, python 3.12.10-final-0 _______________
 Name                      Stmts   Miss  Cover   Missing
 -------------------------------------------------------
 app\__init__.py               0      0   100%
-app\crud.py                  33      2    94%   37, 52
+app\crud.py                  99     17    83%   33-42, 75, 90, 102, 168, 176-196, 254
 app\database.py               7      0   100%
 app\dependencies.py           8      4    50%   9-13
-app\models.py                11      0   100%
+app\models.py                34      0   100%
 app\routers\__init__.py       0      0   100%
-app\routers\books.py         38      3    92%   61, 82, 98
-app\schemas.py               17      0   100%
+app\routers\books.py         40      3    92%   67, 88, 104
+app\routers\loans.py         30      0   100%
+app\routers\users.py         22      2    91%   34, 49
+app\schemas.py               42      0   100%
 -------------------------------------------------------
-TOTAL                       114      9    92%
+TOTAL                       282     26    91%
 Coverage XML written to file coverage.xml
-============================== 8 passed in 2.59s ==============================
+============================= 17 passed in 4.85s ==============================

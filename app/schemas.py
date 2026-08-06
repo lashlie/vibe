@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel
 from pydantic import ConfigDict
@@ -34,3 +35,42 @@ class Book(BookBase):
     id: int
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class UserBase(BaseModel):
+    username: str = Field(..., min_length=3, max_length=50)
+    full_name: str = Field(..., min_length=1, max_length=100)
+    email: str = Field(..., max_length=100)
+    role: Literal["admin", "member"] = "member"
+
+
+class UserCreate(UserBase):
+    password: str = Field(..., min_length=8, max_length=100)
+
+
+class User(UserBase):
+    id: int
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class LoanCreate(BaseModel):
+    user_id: int
+    book_id: int
+
+
+class Loan(BaseModel):
+    id: int
+    user_id: int
+    book_id: int
+
+    loan_date: datetime
+    due_date: datetime
+    return_date: datetime | None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class LoanReturn(BaseModel):
+    loan_id: int
+    return_date: datetime
