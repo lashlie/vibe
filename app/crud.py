@@ -1,45 +1,14 @@
 from datetime import datetime
 from datetime import timedelta
-import hashlib
-import os
 
 from sqlalchemy.orm import Session
 
 from app import models
 from app import schemas
+from app import security
 
-
-PBKDF2_ITERATIONS = 600000
-
-def hash_password(password: str) -> str:
-    salt = os.urandom(16)
-
-    password_hash = hashlib.pbkdf2_hmac(
-        "sha256",
-        password.encode(),
-        salt,
-        PBKDF2_ITERATIONS,
-    )
-
-    return (
-        f"pbkdf2_sha256$"
-        f"{PBKDF2_ITERATIONS}$"
-        f"{salt.hex()}$"
-        f"{password_hash.hex()}"
-    )
-
-
-def verify_password(password: str, stored_hash: str) -> bool:
-    _, iterations, salt, password_hash = stored_hash.split("$")
-
-    computed_hash = hashlib.pbkdf2_hmac(
-        "sha256",
-        password.encode(),
-        bytes.fromhex(salt),
-        int(iterations),
-    )
-
-    return computed_hash.hex() == password_hash
+from app.exceptions import BusinessException
+from app.logging_config import logger
 
 
 def create_book(db: Session, book: schemas.BookCreate) -> models.Book:
@@ -49,15 +18,32 @@ def create_book(db: Session, book: schemas.BookCreate) -> models.Book:
     db.commit()
     db.refresh(db_book)
 
+    logger.info(
+        "Book created: %s",
+        db_book.title,
+    )
+    
     return db_book
 
 
-def get_book(db: Session, book_id: int) -> models.Book | None:
-    return (
+def get_book(
+    db: Session,
+    book_id: int,
+) -> models.Book:
+
+    book = (
         db.query(models.Book)
         .filter(models.Book.id == book_id)
         .first()
     )
+
+    if book is None:
+        raise BusinessException(
+            404,
+            "Book not found",
+        )
+
+    return book
 
 
 def get_books(db: Session) -> list[models.Book]:
@@ -68,11 +54,12 @@ def update_book(
     db: Session,
     book_id: int,
     book: schemas.BookUpdate,
-) -> models.Book | None:
-    db_book = get_book(db, book_id)
+) -> models.Book:
 
-    if db_book is None:
-        return None
+    db_book = get_book(
+        db,
+        book_id,
+    )
 
     for field, value in book.model_dump().items():
         setattr(db_book, field, value)
@@ -80,14 +67,23 @@ def update_book(
     db.commit()
     db.refresh(db_book)
 
+    logger.info(
+        "Book updated: %s",
+        db_book.title,
+    )
+    
     return db_book
 
 
-def delete_book(db: Session, book_id: int) -> models.Book | None:
-    db_book = get_book(db, book_id)
+def delete_book(
+    db: Session,
+    book_id: int,
+) -> models.Book:
 
-    if db_book is None:
-        return None
+    db_book = get_book(
+        db,
+        book_id,
+    )
 
     active_loan = (
         db.query(models.Loan)
@@ -99,10 +95,17 @@ def delete_book(db: Session, book_id: int) -> models.Book | None:
     )
 
     if active_loan is not None:
-        return None
+        raise BusinessException(
+            400,
+            "Book has an active loan",
+        )
 
     db.delete(db_book)
     db.commit()
+    logger.info(
+        "Book deleted: %s",
+        db_book.title,
+    )
 
     return db_book
 
@@ -134,17 +137,24 @@ def create_user(
     user: schemas.UserCreate,
 ) -> models.User:
 
-    user_data = user.model_dump()
-    password = user_data.pop("password")
+    hashed_password = security.hash_password(user.password)
 
     db_user = models.User(
-        **user_data,
-        password_hash=hash_password(password),
+        username=user.username,
+        full_name=user.full_name,
+        email=user.email,
+        password_hash=hashed_password,
+        role=user.role,
     )
 
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
+
+    logger.info(
+        "User created: %s",
+        db_user.username,
+    )
 
     return db_user
 
@@ -152,13 +162,21 @@ def create_user(
 def get_user(
     db: Session,
     user_id: int,
-) -> models.User | None:
+) -> models.User:
 
-    return (
+    user = (
         db.query(models.User)
         .filter(models.User.id == user_id)
         .first()
     )
+
+    if user is None:
+        raise BusinessException(
+            404,
+            "User not found",
+        )
+
+    return user
 
 
 def get_users(
@@ -171,12 +189,12 @@ def get_users(
 def delete_user(
     db: Session,
     user_id: int,
-) -> models.User | None:
+) -> models.User:
 
-    user = get_user(db, user_id)
-
-    if user is None:
-        return None
+    user = get_user(
+        db,
+        user_id,
+    )
 
     active_loan = (
         db.query(models.Loan)
@@ -188,10 +206,51 @@ def delete_user(
     )
 
     if active_loan is not None:
-        return None
+        raise BusinessException(
+            400,
+            "User has active loans",
+        )
 
     db.delete(user)
     db.commit()
+    logger.info(
+        "User deleted: %s",
+        user.username,
+    )
+    
+    return user
+
+
+def get_user_by_username(
+    db: Session,
+    username: str,
+):
+    return (
+        db.query(models.User)
+        .filter(models.User.username == username)
+        .first()
+    )
+
+
+def authenticate_user(
+    db: Session,
+    username: str,
+    password: str,
+) -> models.User | None:
+
+    user = get_user_by_username(
+        db,
+        username,
+    )
+
+    if user is None:
+        return None
+
+    if not security.verify_password(
+        password,
+        user.password_hash,
+    ):
+        return None
 
     return user
 
@@ -199,17 +258,32 @@ def delete_user(
 def create_loan(
     db: Session,
     loan: schemas.LoanCreate,
-) -> models.Loan | str:
+) -> models.Loan:
 
-    user = get_user(db, loan.user_id)
+    get_user(
+        db,
+        loan.user_id,
+    )
 
-    if user is None:
-        return "USER_NOT_FOUND"
+    get_book(
+        db,
+        loan.book_id,
+    )
 
-    book = get_book(db, loan.book_id)
+    active_user_loans = (
+        db.query(models.Loan)
+        .filter(
+            models.Loan.user_id == loan.user_id,
+            models.Loan.return_date.is_(None),
+        )
+        .count()
+    )
 
-    if book is None:
-        return "BOOK_NOT_FOUND"
+    if active_user_loans >= 3:
+        raise BusinessException(
+            400,
+            "User loan limit reached",
+        )
 
     active_loan = (
         db.query(models.Loan)
@@ -221,7 +295,10 @@ def create_loan(
     )
 
     if active_loan is not None:
-        return "BOOK_ALREADY_LOANED"
+        raise BusinessException(
+            400,
+            "Book is already on loan",
+        )
 
     loan_date = datetime.now()
 
@@ -236,13 +313,19 @@ def create_loan(
     db.commit()
     db.refresh(db_loan)
 
+    logger.info(
+        "Loan created (user=%s, book=%s)",
+        loan.user_id,
+        loan.book_id,
+    )
+
     return db_loan
 
 
 def return_loan(
     db: Session,
     loan_id: int,
-) -> models.Loan | None:
+) -> models.Loan:
 
     loan = (
         db.query(models.Loan)
@@ -251,15 +334,26 @@ def return_loan(
     )
 
     if loan is None:
-        return None
+        raise BusinessException(
+            404,
+            "Loan not found",
+        )
 
     if loan.return_date is not None:
-        return None
+        raise BusinessException(
+            400,
+            "Loan has already been returned",
+        )
 
     loan.return_date = datetime.now()
 
     db.commit()
     db.refresh(loan)
+
+    logger.info(
+        "Loan returned: %s",
+        loan.id,
+    )
 
     return loan
 

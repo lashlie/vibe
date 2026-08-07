@@ -144,3 +144,39 @@ def test_create_book_validation(client):
     )
 
     assert response.status_code == 422
+
+
+def test_delete_book_with_active_loan(client):
+    client.post(
+        "/users/",
+        json={
+            "username": "juan",
+            "full_name": "Juan",
+            "email": "juan@test.com",
+            "password": "password123",
+            "role": "member",
+        },
+    )
+
+    client.post(
+        "/books/",
+        json={
+            "title": "Libro",
+            "author": "Autor",
+            "year": 2020,
+            "isbn": "9789999999999",
+        },
+    )
+
+    client.post(
+        "/loans/",
+        json={
+            "user_id": 1,
+            "book_id": 1,
+        },
+    )
+
+    response = client.delete("/books/1")
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Book has an active loan"

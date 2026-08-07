@@ -1,22 +1,25 @@
 ************* Module app.crud
-app\crud.py:275:0: C0304: Final newline missing (missing-final-newline)
+app\crud.py:25:0: C0303: Trailing whitespace (trailing-whitespace)
+app\crud.py:74:0: C0303: Trailing whitespace (trailing-whitespace)
+app\crud.py:220:0: C0303: Trailing whitespace (trailing-whitespace)
+app\crud.py:369:0: C0304: Final newline missing (missing-final-newline)
 app\crud.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 app\crud.py:14:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:32:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:45:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:55:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:63:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:67:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:86:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:110:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:121:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:132:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:152:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:164:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:171:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:199:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:242:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\crud.py:267:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:29:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:49:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:53:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:78:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:113:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:124:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:135:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:162:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:182:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:189:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:224:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:235:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:258:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:325:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\crud.py:361:0: C0116: Missing function or method docstring (missing-function-docstring)
 ************* Module app.database
 app\database.py:18:0: C0304: Final newline missing (missing-final-newline)
 app\database.py:1:0: C0114: Missing module docstring (missing-module-docstring)
@@ -25,6 +28,18 @@ app\database.py:12:0: C0103: Constant name "SessionLocal" doesn't conform to UPP
 app\dependencies.py:13:0: C0304: Final newline missing (missing-final-newline)
 app\dependencies.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 app\dependencies.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module app.exceptions
+app\exceptions.py:75:0: C0304: Final newline missing (missing-final-newline)
+app\exceptions.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\exceptions.py:9:0: C0115: Missing class docstring (missing-class-docstring)
+app\exceptions.py:19:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\exceptions.py:23:8: W0613: Unused argument 'request' (unused-argument)
+app\exceptions.py:37:8: W0613: Unused argument 'request' (unused-argument)
+app\exceptions.py:51:8: W0613: Unused argument 'request' (unused-argument)
+app\exceptions.py:65:8: W0613: Unused argument 'request' (unused-argument)
+************* Module app.logging_config
+app\logging_config.py:14:0: C0304: Final newline missing (missing-final-newline)
+app\logging_config.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 ************* Module app.models
 app\models.py:49:0: C0304: Final newline missing (missing-final-newline)
 app\models.py:1:0: C0114: Missing module docstring (missing-module-docstring)
@@ -35,7 +50,7 @@ app\models.py:23:0: R0903: Too few public methods (0/2) (too-few-public-methods)
 app\models.py:36:0: C0115: Missing class docstring (missing-class-docstring)
 app\models.py:36:0: R0903: Too few public methods (0/2) (too-few-public-methods)
 ************* Module app.schemas
-app\schemas.py:76:0: C0304: Final newline missing (missing-final-newline)
+app\schemas.py:90:0: C0304: Final newline missing (missing-final-newline)
 app\schemas.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 app\schemas.py:12:0: C0115: Missing class docstring (missing-class-docstring)
 app\schemas.py:26:0: C0115: Missing class docstring (missing-class-docstring)
@@ -46,37 +61,58 @@ app\schemas.py:47:0: C0115: Missing class docstring (missing-class-docstring)
 app\schemas.py:51:0: C0115: Missing class docstring (missing-class-docstring)
 app\schemas.py:57:0: C0115: Missing class docstring (missing-class-docstring)
 app\schemas.py:62:0: C0115: Missing class docstring (missing-class-docstring)
-app\schemas.py:74:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:67:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:71:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:76:0: C0115: Missing class docstring (missing-class-docstring)
+app\schemas.py:88:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module app.security
+app\security.py:141:0: C0304: Final newline missing (missing-final-newline)
+app\security.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\security.py:29:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\security.py:46:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\security.py:67:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\security.py:88:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\security.py:105:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\security.py:132:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module app.routers.auth
+app\routers\auth.py:37:0: C0303: Trailing whitespace (trailing-whitespace)
+app\routers\auth.py:43:0: C0303: Trailing whitespace (trailing-whitespace)
+app\routers\auth.py:64:0: C0304: Final newline missing (missing-final-newline)
+app\routers\auth.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\routers\auth.py:28:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\auth.py:5:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "fastapi.HTTPException", "sqlalchemy.orm.Session" (wrong-import-order)
 ************* Module app.routers.books
-app\routers\books.py:109:0: C0304: Final newline missing (missing-final-newline)
+app\routers\books.py:80:0: C0304: Final newline missing (missing-final-newline)
 app\routers\books.py:1:0: C0114: Missing module docstring (missing-module-docstring)
-app\routers\books.py:23:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:31:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:38:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:49:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:60:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:76:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:97:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\books.py:5:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "fastapi.HTTPException", "sqlalchemy.orm.Session" (wrong-import-order)
+app\routers\books.py:19:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:28:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:36:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:44:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:52:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:61:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:75:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\books.py:4:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "sqlalchemy.orm.Session" (wrong-import-order)
 ************* Module app.routers.loans
-app\routers\loans.py:85:0: C0304: Final newline missing (missing-final-newline)
+app\routers\loans.py:65:0: C0304: Final newline missing (missing-final-newline)
 app\routers\loans.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+app\routers\loans.py:20:0: C0116: Missing function or method docstring (missing-function-docstring)
 app\routers\loans.py:32:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\loans.py:60:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\loans.py:82:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\loans.py:5:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "fastapi.HTTPException", "sqlalchemy.orm.Session" (wrong-import-order)
+app\routers\loans.py:49:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\loans.py:4:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "sqlalchemy.orm.Session" (wrong-import-order)
 ************* Module app.routers.users
-app\routers\users.py:54:0: C0304: Final newline missing (missing-final-newline)
+app\routers\users.py:41:0: C0304: Final newline missing (missing-final-newline)
 app\routers\users.py:1:0: C0114: Missing module docstring (missing-module-docstring)
-app\routers\users.py:23:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\users.py:31:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\users.py:42:0: C0116: Missing function or method docstring (missing-function-docstring)
-app\routers\users.py:5:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "fastapi.HTTPException", "sqlalchemy.orm.Session" (wrong-import-order)
+app\routers\users.py:19:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\users.py:28:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\users.py:36:0: C0116: Missing function or method docstring (missing-function-docstring)
+app\routers\users.py:4:0: C0411: standard import "typing.Annotated" should be placed before third party imports "fastapi.APIRouter", "fastapi.Depends", "sqlalchemy.orm.Session" (wrong-import-order)
+************* Module app.routers.__init__
+app\routers\__init__.py:1:0: R0401: Cyclic import (app.crud -> app.security) (cyclic-import)
 
 
 Report
 ======
-269 statements analysed.
+364 statements analysed.
 
 Statistics by type
 ------------------
@@ -84,13 +120,13 @@ Statistics by type
 +---------+-------+-----------+-----------+------------+---------+
 |type     |number |old number |difference |%documented |%badname |
 +=========+=======+===========+===========+============+=========+
-|module   |10     |8          |+2.00      |20.00       |0.00     |
+|module   |14     |10         |+4.00      |14.29       |0.00     |
 +---------+-------+-----------+-----------+------------+---------+
-|class    |13     |5          |+8.00      |0.00        |0.00     |
+|class    |17     |13         |+4.00      |0.00        |0.00     |
 +---------+-------+-----------+-----------+------------+---------+
-|method   |0      |NC         |NC         |0           |0        |
+|method   |1      |NC         |NC         |100.00      |0.00     |
 +---------+-------+-----------+-----------+------------+---------+
-|function |30     |15         |+15.00     |0.00        |0.00     |
+|function |42     |30         |+12.00     |9.52        |0.00     |
 +---------+-------+-----------+-----------+------------+---------+
 
 
@@ -100,18 +136,25 @@ External dependencies
 ::
 
     app 
-      \-crud (app.routers.books,app.routers.loans,app.routers.users)
-      \-dependencies (app.routers.books,app.routers.loans,app.routers.users)
-      \-schemas (app.routers.books,app.routers.loans,app.routers.users)
-    fastapi (app.routers.books,app.routers.loans,app.routers.users)
+      \-crud (app.routers.auth,app.routers.books,app.routers.loans,app.routers.users)
+      \-dependencies (app.routers.auth,app.routers.books,app.routers.loans,app.routers.users)
+      \-logging_config (app.routers.auth)
+      \-models (app.routers.books,app.routers.loans,app.routers.users)
+      \-schemas (app.routers.auth,app.routers.books,app.routers.loans,app.routers.users)
+      \-security (app.routers.auth,app.routers.books,app.routers.loans,app.routers.users)
+    fastapi (app.exceptions,app.routers.auth,app.routers.books,app.routers.loans,app.routers.users,app.security)
+      \-responses (app.exceptions)
+      \-security (app.security)
+    jwt (app.security)
     pydantic (app.schemas)
     sqlalchemy (app.database,app.models)
+      \-exc (app.exceptions)
       \-orm (app.database,app.models)
-        \-Session (app.crud,app.dependencies,app.routers.books,app.routers.loans,app.routers.users)
+        \-Session (app.crud,app.dependencies,app.routers.auth,app.routers.books,app.routers.loans,app.routers.users,app.security)
 
 
 
-699 lines have been analyzed
+1047 lines have been analyzed
 
 Raw metrics
 -----------
@@ -119,13 +162,13 @@ Raw metrics
 +----------+-------+------+---------+-----------+
 |type      |number |%     |previous |difference |
 +==========+=======+======+=========+===========+
-|code      |511    |73.10 |207      |+304.00    |
+|code      |773    |73.83 |511      |+262.00    |
 +----------+-------+------+---------+-----------+
-|docstring |9      |1.29  |NC       |NC         |
+|docstring |35     |3.34  |9        |+26.00     |
 +----------+-------+------+---------+-----------+
 |comment   |0      |0.00  |NC       |NC         |
 +----------+-------+------+---------+-----------+
-|empty     |179    |25.61 |73       |+106.00    |
+|empty     |239    |22.83 |179      |+60.00     |
 +----------+-------+------+---------+-----------+
 
 
@@ -149,11 +192,11 @@ Messages by category
 +-----------+-------+---------+-----------+
 |type       |number |previous |difference |
 +===========+=======+=========+===========+
-|convention |63     |33       |33         |
+|convention |89     |63       |63         |
 +-----------+-------+---------+-----------+
-|refactor   |3      |1        |1          |
+|refactor   |4      |3        |3          |
 +-----------+-------+---------+-----------+
-|warning    |0      |0        |0          |
+|warning    |4      |0        |0          |
 +-----------+-------+---------+-----------+
 |error      |0      |0        |0          |
 +-----------+-------+---------+-----------+
@@ -163,25 +206,35 @@ Messages by category
 % errors / warnings by module
 -----------------------------
 
-+------------------+------+--------+---------+-----------+
-|module            |error |warning |refactor |convention |
-+==================+======+========+=========+===========+
-|app.models        |0.00  |0.00    |100.00   |7.94       |
-+------------------+------+--------+---------+-----------+
-|app.crud          |0.00  |0.00    |0.00     |28.57      |
-+------------------+------+--------+---------+-----------+
-|app.schemas       |0.00  |0.00    |0.00     |19.05      |
-+------------------+------+--------+---------+-----------+
-|app.routers.books |0.00  |0.00    |0.00     |15.87      |
-+------------------+------+--------+---------+-----------+
-|app.routers.users |0.00  |0.00    |0.00     |9.52       |
-+------------------+------+--------+---------+-----------+
-|app.routers.loans |0.00  |0.00    |0.00     |9.52       |
-+------------------+------+--------+---------+-----------+
-|app.dependencies  |0.00  |0.00    |0.00     |4.76       |
-+------------------+------+--------+---------+-----------+
-|app.database      |0.00  |0.00    |0.00     |4.76       |
-+------------------+------+--------+---------+-----------+
++---------------------+------+--------+---------+-----------+
+|module               |error |warning |refactor |convention |
++=====================+======+========+=========+===========+
+|app.exceptions       |0.00  |100.00  |0.00     |4.49       |
++---------------------+------+--------+---------+-----------+
+|app.models           |0.00  |0.00    |75.00    |5.62       |
++---------------------+------+--------+---------+-----------+
+|app.routers.__init__ |0.00  |0.00    |25.00    |0.00       |
++---------------------+------+--------+---------+-----------+
+|app.crud             |0.00  |0.00    |0.00     |23.60      |
++---------------------+------+--------+---------+-----------+
+|app.schemas          |0.00  |0.00    |0.00     |16.85      |
++---------------------+------+--------+---------+-----------+
+|app.routers.books    |0.00  |0.00    |0.00     |11.24      |
++---------------------+------+--------+---------+-----------+
+|app.security         |0.00  |0.00    |0.00     |8.99       |
++---------------------+------+--------+---------+-----------+
+|app.routers.users    |0.00  |0.00    |0.00     |6.74       |
++---------------------+------+--------+---------+-----------+
+|app.routers.loans    |0.00  |0.00    |0.00     |6.74       |
++---------------------+------+--------+---------+-----------+
+|app.routers.auth     |0.00  |0.00    |0.00     |6.74       |
++---------------------+------+--------+---------+-----------+
+|app.dependencies     |0.00  |0.00    |0.00     |3.37       |
++---------------------+------+--------+---------+-----------+
+|app.database         |0.00  |0.00    |0.00     |3.37       |
++---------------------+------+--------+---------+-----------+
+|app.logging_config   |0.00  |0.00    |0.00     |2.25       |
++---------------------+------+--------+---------+-----------+
 
 
 
@@ -191,24 +244,30 @@ Messages
 +---------------------------+------------+
 |message id                 |occurrences |
 +===========================+============+
-|missing-function-docstring |30          |
+|missing-function-docstring |38          |
 +---------------------------+------------+
-|missing-class-docstring    |13          |
+|missing-class-docstring    |17          |
 +---------------------------+------------+
-|missing-module-docstring   |8           |
+|missing-module-docstring   |12          |
 +---------------------------+------------+
-|missing-final-newline      |8           |
+|missing-final-newline      |12          |
 +---------------------------+------------+
-|wrong-import-order         |3           |
+|trailing-whitespace        |5           |
++---------------------------+------------+
+|wrong-import-order         |4           |
++---------------------------+------------+
+|unused-argument            |4           |
 +---------------------------+------------+
 |too-few-public-methods     |3           |
 +---------------------------+------------+
 |invalid-name               |1           |
++---------------------------+------------+
+|cyclic-import              |1           |
 +---------------------------+------------+
 
 
 
 
 ------------------------------------------------------------------
-Your code has been rated at 7.55/10 (previous run: 6.82/10, +0.72)
+Your code has been rated at 7.34/10 (previous run: 7.55/10, -0.21)
 

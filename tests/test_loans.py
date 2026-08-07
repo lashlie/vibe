@@ -141,3 +141,56 @@ def test_create_loan_invalid_book(client):
     )
 
     assert response.status_code == 404
+
+
+def test_user_loan_limit(client):
+    create_user(client)
+
+    for i in range(1, 5):
+        client.post(
+            "/books/",
+            json={
+                "title": f"Libro {i}",
+                "author": "Autor",
+                "year": 2020,
+                "isbn": f"978000000000{i}",
+            },
+        )
+
+    response = client.post(
+        "/loans/",
+        json={
+            "user_id": 1,
+            "book_id": 1,
+        },
+    )
+    assert response.status_code == 201
+
+    response = client.post(
+        "/loans/",
+        json={
+            "user_id": 1,
+            "book_id": 2,
+        },
+    )
+    assert response.status_code == 201
+
+    response = client.post(
+        "/loans/",
+        json={
+            "user_id": 1,
+            "book_id": 3,
+        },
+    )
+    assert response.status_code == 201
+
+    response = client.post(
+        "/loans/",
+        json={
+            "user_id": 1,
+            "book_id": 4,
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "User loan limit reached"
